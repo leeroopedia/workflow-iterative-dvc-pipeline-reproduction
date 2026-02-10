@@ -1,0 +1,51 @@
+# Example DVC pipeline definition
+#
+# This pipeline demonstrates a typical ML training workflow with four stages:
+# prepare -> featurize -> train -> evaluate
+#
+# Run with: python scripts/reproduce.py -C examples/
+
+stages:
+  prepare:
+    cmd: python prepare.py
+    deps:
+      - data/raw.csv
+      - prepare.py
+    outs:
+      - data/prepared.csv
+
+  featurize:
+    cmd: python featurize.py
+    deps:
+      - data/prepared.csv
+      - featurize.py
+    params:
+      - featurize.max_features
+      - featurize.ngrams
+    outs:
+      - data/features.csv
+
+  train:
+    cmd: python train.py
+    deps:
+      - data/features.csv
+      - train.py
+    params:
+      - train.lr
+      - train.epochs
+      - train.seed
+    outs:
+      - model/model.pkl
+    metrics:
+      - metrics/train_metrics.json
+
+  evaluate:
+    cmd: python evaluate.py
+    deps:
+      - model/model.pkl
+      - data/features.csv
+      - evaluate.py
+    metrics:
+      - metrics/eval_metrics.json
+    plots:
+      - plots/roc.json

@@ -1,0 +1,20 @@
+# Default pipeline reproduction configuration
+#
+# These settings control the behavior of the pipeline reproduction engine.
+# Override via CLI flags or by editing this file.
+
+# Error handling strategy
+# Options: fail, keep-going, ignore
+on_error: fail
+
+# Force re-execution of all stages (bypass freshness checks)
+force: false
+
+# Force re-execution of all stages downstream of any changed stage
+force_downstream: false
+
+# Do not treat missing outputs as a reason to re-execute
+allow_missing: false
+
+# Logging verbosity (DEBUG, INFO, WARNING, ERROR)
+log_level: INFO

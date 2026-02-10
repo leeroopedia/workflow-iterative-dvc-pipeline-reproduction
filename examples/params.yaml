@@ -1,0 +1,13 @@
+# Pipeline parameters
+#
+# These values are tracked by DVC and changing them will trigger
+# re-execution of dependent stages.
+
+featurize:
+  max_features: 200
+  ngrams: 2
+
+train:
+  lr: 0.001
+  epochs: 10
+  seed: 42
